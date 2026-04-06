@@ -14,6 +14,7 @@ const BraggPeakSim = lazy(() => import('./features/simulations/BraggPeak').then(
 const ComptonScatteringSim = lazy(() => import('./features/simulations/ComptonScattering').then(m => ({ default: m.ComptonScatteringSim })));
 const KnowledgeGraphPage = lazy(() => import('./pages/KnowledgeGraphPage').then(m => ({ default: m.KnowledgeGraphPage })));
 const ProgressPage = lazy(() => import('./pages/ProgressPage').then(m => ({ default: m.ProgressPage })));
+const FormulaExplorerPage = lazy(() => import('./features/explorer/FormulaExplorerPage').then(m => ({ default: m.FormulaExplorerPage })));
 
 function Loading() {
   return (
@@ -39,6 +40,7 @@ function App() {
           <Route path="simulations/bragg-peak" element={<BraggPeakSim />} />
           <Route path="simulations/compton-scattering" element={<ComptonScatteringSim />} />
           <Route path="knowledge-graph" element={<KnowledgeGraphPage />} />
+          <Route path="explorer/:id" element={<FormulaExplorerPage />} />
           <Route path="progress" element={<ProgressPage />} />
         </Route>
       </Routes>

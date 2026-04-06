@@ -44,12 +44,13 @@ export function FormulaCard({ formula, compact = false }: FormulaCardProps) {
               <Play size={14} />
             </Link>
           )}
-          <button
+          <Link
+            to={`/explorer/${formula.id}`}
             className="p-1.5 rounded hover:bg-bg-hover text-text-muted hover:text-nuc-blue transition-colors"
             title="Berechnen"
           >
             <Calculator size={14} />
-          </button>
+          </Link>
         </div>
       </div>
 

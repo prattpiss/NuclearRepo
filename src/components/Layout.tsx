@@ -11,6 +11,7 @@ import {
   Calculator,
   BarChart3,
   Network,
+  LineChart,
 } from 'lucide-react';
 import { chapters } from '../data/chapters';
 
@@ -18,6 +19,7 @@ const navItems = [
   { to: '/', label: 'Übersicht', icon: Home },
   { to: '/chapters', label: 'Kapitel', icon: BookOpen },
   { to: '/formulas', label: 'Formeln', icon: Calculator },
+  { to: '/explorer/mass-energy', label: 'Explorer', icon: LineChart },
   { to: '/simulations', label: 'Simulationen', icon: FlaskConical },
   { to: '/knowledge-graph', label: 'Wissensgraph', icon: Network },
   { to: '/progress', label: 'Fortschritt', icon: BarChart3 },
@@ -64,23 +66,30 @@ export function Layout() {
 
         {/* Main Navigation */}
         <nav className="px-2 space-y-0.5">
-          {navItems.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              className={({ isActive }) =>
-                `flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors ${
-                  isActive
-                    ? 'bg-nuc-blue/15 text-nuc-blue-light font-medium'
-                    : 'text-text-secondary hover:bg-bg-hover hover:text-text-primary'
-                }`
-              }
-            >
-              <Icon size={16} />
-              {label}
-            </NavLink>
-          ))}
+          {navItems.map(({ to, label, icon: Icon }) => {
+            const isExplorer = to.startsWith('/explorer');
+            return (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/' || isExplorer}
+                className={({ isActive }) => {
+                  // For explorer link, also match any /explorer/* path
+                  const active = isExplorer
+                    ? location.pathname.startsWith('/explorer')
+                    : isActive;
+                  return `flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors ${
+                    active
+                      ? 'bg-nuc-blue/15 text-nuc-blue-light font-medium'
+                      : 'text-text-secondary hover:bg-bg-hover hover:text-text-primary'
+                  }`;
+                }}
+              >
+                <Icon size={16} />
+                {label}
+              </NavLink>
+            );
+          })}
         </nav>
 
         {/* Chapter List */}

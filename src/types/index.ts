@@ -23,6 +23,12 @@ export interface Formula {
   relatedFormulas?: string[];
   simulationId?: string;
   difficulty: 1 | 2 | 3 | 4 | 5;
+  /** math.js expression for computation, e.g. "delta_m * c^2" */
+  compute?: string;
+  /** variable key in the compute expression that is the output */
+  computeVar?: string;
+  /** map from compute expression variable names to display symbols */
+  computeVars?: Record<string, string>;
 }
 
 export interface Section {
