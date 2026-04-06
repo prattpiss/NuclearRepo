@@ -228,7 +228,9 @@ export function FormulaExplorerPage() {
     setExpression,
     compute,
     sweepVar,
+    sweepGrid,
     isExprValid,
+    outputName,
   } = useFormulaCompute(formula);
 
   const result = useMemo(() => compute(), [compute]);
@@ -393,9 +395,9 @@ export function FormulaExplorerPage() {
           </div>
 
           {tab === 'plot' && (
-            <PlotPanel vars={vars} sweepVar={sweepVar} resultValue={result.value} />
+            <PlotPanel vars={vars} sweepVar={sweepVar} sweepGrid={sweepGrid} resultValue={result.value} outputName={outputName} />
           )}
-          {tab === 'table' && <TablePanel vars={vars} sweepVar={sweepVar} />}
+          {tab === 'table' && <TablePanel vars={vars} sweepVar={sweepVar} outputName={outputName} />}
         </div>
       </div>
 

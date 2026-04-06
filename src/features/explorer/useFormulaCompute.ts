@@ -165,6 +165,46 @@ export function useFormulaCompute(formula: Formula | null) {
     [vars, expression, compute]
   );
 
+  /** 2D grid sweep: vary two variables, compute result at each grid point */
+  const sweepGrid = useCallback(
+    (
+      xKey: string,
+      yKey: string,
+      xPoints = 80,
+      yPoints = 80
+    ): { xVals: number[]; yVals: number[]; grid: (number | null)[][] } => {
+      const xv = vars.find((v) => v.key === xKey);
+      const yv = vars.find((v) => v.key === yKey);
+      if (!xv || !yv || !expression.trim())
+        return { xVals: [], yVals: [], grid: [] };
+
+      const xVals: number[] = [];
+      const yVals: number[] = [];
+      const xStep = (xv.max - xv.min) / (xPoints - 1);
+      const yStep = (yv.max - yv.min) / (yPoints - 1);
+      for (let i = 0; i < xPoints; i++) xVals.push(xv.min + xStep * i);
+      for (let j = 0; j < yPoints; j++) yVals.push(yv.min + yStep * j);
+
+      const grid: (number | null)[][] = [];
+      for (let j = 0; j < yPoints; j++) {
+        const row: (number | null)[] = [];
+        for (let i = 0; i < xPoints; i++) {
+          const r = compute({ [xKey]: xVals[i], [yKey]: yVals[j] });
+          row.push(r.value);
+        }
+        grid.push(row);
+      }
+      return { xVals, yVals, grid };
+    },
+    [vars, expression, compute]
+  );
+
+  /** The output variable name for labels */
+  const outputName = useMemo(() => {
+    if (!resolved) return 'f(x)';
+    return resolved.computeVar ?? 'f(x)';
+  }, [resolved]);
+
   const isExprValid = useMemo(() => {
     if (!expression.trim()) return false;
     try {
@@ -184,6 +224,8 @@ export function useFormulaCompute(formula: Formula | null) {
     setExpression,
     compute,
     sweepVar,
+    sweepGrid,
     isExprValid,
+    outputName,
   };
 }

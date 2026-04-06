@@ -4,6 +4,7 @@ import type { VarState } from './useFormulaCompute';
 interface TablePanelProps {
   vars: VarState[];
   sweepVar: (key: string, points?: number) => { x: number; y: number }[];
+  outputName?: string;
 }
 
 function fmt(n: number): string {
@@ -13,7 +14,7 @@ function fmt(n: number): string {
   return n.toPrecision(5);
 }
 
-export function TablePanel({ vars, sweepVar }: TablePanelProps) {
+export function TablePanel({ vars, sweepVar, outputName = 'f(x)' }: TablePanelProps) {
   const [xKey, setXKey] = useState(vars[0]?.key ?? '');
   const [points, setPoints] = useState(20);
 
@@ -58,7 +59,7 @@ export function TablePanel({ vars, sweepVar }: TablePanelProps) {
                 {xVar?.name ?? 'x'} [{xVar?.unit ?? ''}]
               </th>
               <th className="text-right px-3 py-2 text-text-muted border-b border-border">
-                f(x)
+                {outputName}
               </th>
             </tr>
           </thead>
