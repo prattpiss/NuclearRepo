@@ -20,7 +20,7 @@ export interface Formula {
   chapter: string;
   section?: string;
   tags: string[];
-  relatedFormulas: string[];
+  relatedFormulas?: string[];
   simulationId?: string;
   difficulty: 1 | 2 | 3 | 4 | 5;
 }
@@ -96,7 +96,7 @@ export interface QuizQuestion {
   correctAnswer: string | number;
   explanation: string;
   explanationDe: string;
-  relatedFormulas: string[];
+  relatedFormulas?: string[];
 }
 
 export type LeitnerBox = 1 | 2 | 3 | 4 | 5;
