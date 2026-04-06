@@ -197,11 +197,11 @@ export function ParticleInBoxSim() {
             <div className="space-y-3">
               <div className="p-3 bg-bg-primary rounded-lg">
                 <div className="text-xs text-text-muted mb-1">Wellenfunktion</div>
-                <KaTeX math="\\psi_n(x) = \\sqrt{\\frac{2}{L}} \\sin\\left(\\frac{n\\pi x}{L}\\right)" display />
+                <KaTeX math="\psi_n(x) = \sqrt{\frac{2}{L}} \sin\left(\frac{n\pi x}{L}\right)" display />
               </div>
               <div className="p-3 bg-bg-primary rounded-lg">
                 <div className="text-xs text-text-muted mb-1">Energie</div>
-                <KaTeX math="E_n = \\frac{n^2 \\pi^2 \\hbar^2}{2mL^2}" display />
+                <KaTeX math="E_n = \frac{n^2 \pi^2 \hbar^2}{2mL^2}" display />
               </div>
               <div className="p-3 bg-bg-primary rounded-lg text-center text-white font-mono text-lg">
                 E<sub>{params.n}</sub> = {energy(params.n).toFixed(4)} eV

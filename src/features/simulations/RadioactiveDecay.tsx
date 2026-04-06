@@ -119,7 +119,7 @@ export function RadioactiveDecaySim() {
       const nVal = N(t);
       const x = pad.left + px;
       const y = pad.top + plotH * (1 - nVal / params.N0);
-      px === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      if (px === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
     ctx.setLineDash([]);
@@ -136,7 +136,7 @@ export function RadioactiveDecaySim() {
       const nVal = N(t);
       const x = pad.left + px;
       const y = pad.top + plotH * (1 - nVal / params.N0);
-      px === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      if (px === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
     ctx.shadowBlur = 0;
@@ -152,7 +152,7 @@ export function RadioactiveDecaySim() {
       const aVal = A(t);
       const x = pad.left + px;
       const y = pad.top + plotH * (1 - aVal / A0);
-      px === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      if (px === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
     ctx.setLineDash([]);
@@ -167,7 +167,7 @@ export function RadioactiveDecaySim() {
       const aVal = A(t);
       const x = pad.left + px;
       const y = pad.top + plotH * (1 - aVal / A0);
-      px === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      if (px === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
     ctx.shadowBlur = 0;

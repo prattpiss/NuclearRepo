@@ -253,11 +253,11 @@ export function TunnelingEffectSim() {
             <div className="space-y-3">
               <div className="p-3 bg-bg-primary rounded-lg">
                 <div className="text-xs text-text-muted mb-1">Transmissionskoeffizient (E &lt; V₀)</div>
-                <KaTeX math="T = \\frac{1}{1 + \\frac{V_0^2 \\sinh^2(\\kappa a)}{4E(V_0-E)}}" display />
+                <KaTeX math="T = \frac{1}{1 + \frac{V_0^2 \sinh^2(\kappa a)}{4E(V_0-E)}}" display />
               </div>
               <div className="p-3 bg-bg-primary rounded-lg">
                 <div className="text-xs text-text-muted mb-1">Abklingkonstante</div>
-                <KaTeX math="\\kappa = \\frac{\\sqrt{2m(V_0-E)}}{\\hbar}" display />
+                <KaTeX math="\kappa = \frac{\sqrt{2m(V_0-E)}}{\hbar}" display />
               </div>
               <div className="p-3 bg-bg-primary rounded-lg text-center">
                 <span className={`font-mono text-lg ${T > 0.01 ? 'text-nuc-green' : 'text-nuc-red'}`}>

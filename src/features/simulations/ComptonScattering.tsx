@@ -356,11 +356,11 @@ export function ComptonScatteringSim() {
             <div className="space-y-3">
               <div className="p-3 bg-bg-primary rounded-lg">
                 <div className="text-xs text-text-muted mb-1">Gestreute Photonenenergie</div>
-                <KaTeX math="E'_\\gamma = \\frac{E_\\gamma}{1+\\frac{E_\\gamma}{m_e c^2}(1-\\cos\\theta)}" display />
+                <KaTeX math="E'_\gamma = \frac{E_\gamma}{1+\frac{E_\gamma}{m_e c^2}(1-\cos\theta)}" display />
               </div>
               <div className="p-3 bg-bg-primary rounded-lg">
                 <div className="text-xs text-text-muted mb-1">Compton-Kante (θ = 180°)</div>
-                <KaTeX math="E_{e,\\max} = \\frac{2\\alpha^2}{1+2\\alpha} \\cdot m_e c^2" display />
+                <KaTeX math="E_{e,\max} = \frac{2\alpha^2}{1+2\alpha} \cdot m_e c^2" display />
               </div>
             </div>
           </div>

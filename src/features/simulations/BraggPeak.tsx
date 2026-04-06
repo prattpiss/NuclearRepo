@@ -256,11 +256,11 @@ export function BraggPeakSim() {
             <div className="space-y-3">
               <div className="p-3 bg-bg-primary rounded-lg">
                 <div className="text-xs text-text-muted mb-1">Bethe-Bloch</div>
-                <KaTeX math="-\\frac{dE}{dx} \\propto \\frac{z^2 Z}{\\beta^2}" display />
+                <KaTeX math="-\frac{dE}{dx} \propto \frac{z^2 Z}{\beta^2}" display />
               </div>
               <div className="p-3 bg-bg-primary rounded-lg">
                 <div className="text-xs text-text-muted mb-1">Reichweite</div>
-                <KaTeX math="R = \\int_0^{E_0}\\left(-\\frac{dE}{dx}\\right)^{-1}dE" display />
+                <KaTeX math="R = \int_0^{E_0}\left(-\frac{dE}{dx}\right)^{-1}dE" display />
               </div>
             </div>
           </div>
