@@ -19,9 +19,9 @@ export function ParticleInBoxSim() {
   const [showLevels, setShowLevels] = useState(true);
   const [showInfo, setShowInfo] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const useSimulation = useAppStore((s) => s.useSimulation);
+  const trackSimulation = useAppStore((s) => s.trackSimulation);
 
-  useEffect(() => { useSimulation('particle-in-box'); }, [useSimulation]);
+  useEffect(() => { trackSimulation('particle-in-box'); }, [trackSimulation]);
 
   // Physics constants (natural units: ℏ²/(2mₑ) in eV·nm²)
   const hbar2_over_2me = 0.0381; // eV·nm²  (ℏ² / 2mₑ)

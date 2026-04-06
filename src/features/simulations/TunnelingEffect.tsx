@@ -16,9 +16,9 @@ export function TunnelingEffectSim() {
   const [params, setParams] = useState<Record<string, number>>({ E: 5, V0: 10, a: 0.3 });
   const [showInfo, setShowInfo] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const useSimulation = useAppStore((s) => s.useSimulation);
+  const trackSimulation = useAppStore((s) => s.trackSimulation);
 
-  useEffect(() => { useSimulation('tunneling-effect'); }, [useSimulation]);
+  useEffect(() => { trackSimulation('tunneling-effect'); }, [trackSimulation]);
 
   // Constants
   const hbar = 1.0546e-34; // J·s

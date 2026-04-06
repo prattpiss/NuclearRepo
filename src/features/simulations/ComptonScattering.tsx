@@ -18,9 +18,9 @@ export function ComptonScatteringSim() {
   const [showInfo, setShowInfo] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const polarRef = useRef<HTMLCanvasElement>(null);
-  const useSimulation = useAppStore((s) => s.useSimulation);
+  const trackSimulation = useAppStore((s) => s.trackSimulation);
 
-  useEffect(() => { useSimulation('compton-scattering'); }, [useSimulation]);
+  useEffect(() => { trackSimulation('compton-scattering'); }, [trackSimulation]);
 
   const Egamma = params.Egamma;
   const alpha = Egamma / MEC2;

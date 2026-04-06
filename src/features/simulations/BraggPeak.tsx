@@ -16,9 +16,9 @@ export function BraggPeakSim() {
   const [params, setParams] = useState<Record<string, number>>({ E0: 150, z: 1, material: 7 });
   const [showInfo, setShowInfo] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const useSimulation = useAppStore((s) => s.useSimulation);
+  const trackSimulation = useAppStore((s) => s.trackSimulation);
 
-  useEffect(() => { useSimulation('bragg-peak'); }, [useSimulation]);
+  useEffect(() => { trackSimulation('bragg-peak'); }, [trackSimulation]);
 
   // Simplified Bragg curve model
   // Using CSDA range approximation: R ≈ (E₀/α)^p with empirical fits

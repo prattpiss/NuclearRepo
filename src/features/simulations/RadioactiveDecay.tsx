@@ -24,11 +24,11 @@ export function RadioactiveDecaySim() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number>(0);
   const startTimeRef = useRef<number>(0);
-  const useSimulation = useAppStore((s) => s.useSimulation);
+  const trackSimulation = useAppStore((s) => s.trackSimulation);
 
   useEffect(() => {
-    useSimulation('radioactive-decay');
-  }, [useSimulation]);
+    trackSimulation('radioactive-decay');
+  }, [trackSimulation]);
 
   const lambda = Math.LN2 / params.halfLife;
   const N = (t: number) => params.N0 * Math.exp(-lambda * t);

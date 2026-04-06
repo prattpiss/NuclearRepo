@@ -26,7 +26,7 @@ interface AppState {
   toggleSidebar: () => void;
   setSearchQuery: (q: string) => void;
   visitChapter: (id: string) => void;
-  useSimulation: (id: string) => void;
+  trackSimulation: (id: string) => void;
   updateProgress: (p: Partial<UserProgress>) => void;
 }
 
@@ -51,7 +51,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     }
   },
 
-  useSimulation: (id) => {
+  trackSimulation: (id) => {
     const { progress } = get();
     if (!progress.simulationsUsed.includes(id)) {
       const updated = {
