@@ -136,7 +136,11 @@ export function useFormulaCompute(formula: Formula | null) {
         const scope: Record<string, number> = {};
         for (const v of vars) scope[v.key] = v.value;
         if (overrides) Object.assign(scope, overrides);
-        const result = evaluate(expression, scope);
+        const raw = evaluate(expression, scope);
+        // Multi-line expressions return a ResultSet / array — use the last value
+        const result = raw?.entries ? raw.entries[raw.entries.length - 1]
+          : Array.isArray(raw) ? raw[raw.length - 1]
+          : raw;
         const num = typeof result === 'object' && result !== null
           ? Number(result.valueOf())
           : Number(result);

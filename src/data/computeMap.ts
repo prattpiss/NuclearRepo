@@ -61,16 +61,16 @@ export const computeMap: Record<string, ComputeEntry> = {
     vars: { En: 'E_n', n: 'n' },
   },
   'fermis-golden-rule': {
-    expr: '2 * pi / hbar * M^2 * rho',
-    out: 'Gamma',
-    vars: { Gamma: '\\Gamma', hbar: '\\hbar', M: '|M_{fi}|', rho: '\\rho(E_f)' },
+    expr: '2 * pi / hbar * M_fi^2 * rho_E_f',
+    out: 'Gamma_itof',
+    vars: { Gamma_itof: '\\Gamma_{i\\to f}', hbar: '\\hbar', M_fi: 'M_{fi}', rho_E_f: '\\rho(E_f)' },
   },
 
   /* ═══ Ch 3: Atomic & Molecular ═════════════════════════ */
   'rydberg-formula': {
-    expr: 'R * (1/n1^2 - 1/n2^2)',
+    expr: 'R * Z^2 * (1/n1^2 - 1/n2^2)',
     out: 'nu',
-    vars: { nu: '\\tilde{\\nu}', R: 'R_\\infty', n1: 'n_1', n2: 'n_2' },
+    vars: { nu: '\\tilde{\\nu}', R: 'R_\\infty', Z: 'Z_{\\text{eff}}', n1: 'n_1', n2: 'n_2' },
   },
   'doppler-broadening': {
     expr: 'nu0 * sqrt(8 * kB * T * log(2) / (m * c^2))',
@@ -81,6 +81,11 @@ export const computeMap: Record<string, ComputeEntry> = {
     expr: '1 / (2 * pi) * sqrt(k / mu)',
     out: 'nu',
     vars: { nu: '\\nu_{\\text{vib}}', k: 'k', mu: '\\mu' },
+  },
+  'morse-potential': {
+    expr: 'De * (1 - exp(-a * (r - re)))^2',
+    out: 'V',
+    vars: { V: 'V(r)', De: 'D_e', r: 'r', re: 'r_e', a: 'a' },
   },
 
   /* ═══ Ch 4: Nuclear Physics ════════════════════════════ */
@@ -145,6 +150,21 @@ export const computeMap: Record<string, ComputeEntry> = {
     expr: 'F * (xF - xW) / (xP - xW)',
     out: 'P',
     vars: { P: 'P', F: 'F', xF: 'x_F', xP: 'x_P', xW: 'x_W' },
+  },
+  'swu': {
+    expr: 'V(x) = (2*x - 1) * log(x / (1-x))\nP * V(xP) + W * V(xW) - F * V(xF)',
+    out: 'U',
+    vars: { U: 'U', P: 'P', W: 'W', F: 'F', xP: 'x_P', xW: 'x_W', xF: 'x_F' },
+  },
+  'fuel-rod-conduction': {
+    expr: 'Ts + qV * r0^2 / (4 * lambda_f)',
+    out: 'Tmax',
+    vars: { Tmax: 'T_{\\text{max}}', Ts: 'T_s', qV: 'q_V', r0: 'r_0', lambda_f: '\\lambda_f' },
+  },
+  'dittus-boelter': {
+    expr: '0.023 * Re^0.8 * Pr^0.4',
+    out: 'Nu',
+    vars: { Nu: '\\text{Nu}', Re: '\\text{Re}', Pr: '\\text{Pr}' },
   },
   'burnup': {
     expr: 'Pth * t / mHM',
@@ -230,6 +250,16 @@ export const computeMap: Record<string, ComputeEntry> = {
     out: 'P',
     vars: { P: 'P', eps: '\\varepsilon', sigma: '\\sigma', A: 'A', T: 'T' },
   },
+  'nusselt-number': {
+    expr: 'h * L / lambda',
+    out: 'Nu',
+    vars: { Nu: '\\text{Nu}', h: 'h', L: 'L', lambda: '\\lambda' },
+  },
+  'lmtd': {
+    expr: '(dT1 - dT2) / log(dT1 / dT2)',
+    out: 'dTm',
+    vars: { dTm: '\\Delta T_m', dT1: '\\Delta T_1', dT2: '\\Delta T_2' },
+  },
 
   /* ═══ Ch 9: Electrodynamics & Superconductivity ═════════ */
   'solenoid-inductance': {
@@ -262,6 +292,26 @@ export const computeMap: Record<string, ComputeEntry> = {
     out: 'Phi0',
     vars: { Phi0: '\\Phi_0', h: 'h', e: 'e' },
   },
+  'meissner-effect': {
+    expr: 'B0 * exp(-x / lambdaL)',
+    out: 'Bx',
+    vars: { Bx: 'B(x)', B0: 'B_0', x: 'x', lambdaL: '\\lambda_L' },
+  },
+  'bcs-tc': {
+    expr: '1.13 * TD * exp(-1 / (NEF * V))',
+    out: 'Tc',
+    vars: { Tc: 'T_c', TD: 'T_D', NEF: 'N(E_F)', V: 'V' },
+  },
+  'gl-kappa': {
+    expr: 'lambdaL / xi',
+    out: 'kappa',
+    vars: { kappa: '\\kappa', lambdaL: '\\lambda_L', xi: '\\xi' },
+  },
+  'josephson-dc': {
+    expr: 'Ic * sin(phi)',
+    out: 'I',
+    vars: { I: 'I', Ic: 'I_c', phi: '\\varphi' },
+  },
 
   /* ═══ Ch 10: Materials ═════════════════════════════════ */
   'bragg-diffraction': {
@@ -288,6 +338,26 @@ export const computeMap: Record<string, ComputeEntry> = {
     expr: 'hbar^2 / (2 * m) * (3 * pi^2 * n)^(2/3)',
     out: 'EF',
     vars: { EF: 'E_F', hbar: '\\hbar', m: 'm', n: 'n' },
+  },
+  'von-mises': {
+    expr: 'sqrt(0.5 * ((s1 - s2)^2 + (s2 - s3)^2 + (s3 - s1)^2))',
+    out: 'sv',
+    vars: { sv: '\\sigma_v', s1: '\\sigma_1', s2: '\\sigma_2', s3: '\\sigma_3' },
+  },
+  'paris-law': {
+    expr: 'C * dK^m',
+    out: 'dadN',
+    vars: { dadN: 'da/dN', C: 'C', dK: '\\Delta K', m: 'm' },
+  },
+  'kinchin-pease': {
+    expr: 'E / (2 * Ed)',
+    out: 'nu',
+    vars: { nu: '\\nu(E)', E: 'E', Ed: 'E_d' },
+  },
+  'dpa': {
+    expr: 'sigma_d * Phi',
+    out: 'ddot',
+    vars: { ddot: '\\dot{d}', sigma_d: '\\sigma_d', Phi: '\\Phi' },
   },
 
   /* ═══ Ch 11: Medical Technology ════════════════════════ */
@@ -366,5 +436,37 @@ export const computeMap: Record<string, ComputeEntry> = {
     expr: 'U * p_SWU / mP',
     out: 'C_enrich',
     vars: { C_enrich: 'C_{\\text{Anr.}}', U: 'U', p_SWU: 'p_{\\text{SWU}}', mP: 'm_P' },
+  },
+  'lcoe': {
+    expr: '(kd * I + C_OM + C_Fuel + C_Decom) / E_gen',
+    out: 'LCOE',
+    vars: { LCOE: '\\text{LCOE}', kd: 'k_d', I: 'I', C_OM: 'C_{\\text{O\\&M}}', C_Fuel: 'C_{\\text{Fuel}}', C_Decom: 'C_{\\text{Decom}}', E_gen: 'E_{\\text{gen/a}}' },
+  },
+
+  /* ═══ Additional: previously missing ═══════════════════ */
+  'klein-nishina': {
+    expr: 'Eprime = Eg / (1 + Eg / 511 * (1 - cos(theta)))\nre^2 / 2 * (Eprime / Eg)^2 * (Eg / Eprime + Eprime / Eg - sin(theta)^2)',
+    out: 'dsigma',
+    vars: { dsigma: 'd\\sigma/d\\Omega', re: 'r_e', Eg: 'E_\\gamma', theta: '\\theta' },
+  },
+  'ls-coupling': {
+    expr: 'L + S',
+    out: 'J',
+    vars: { J: '\\vec{J}', L: '\\vec{L}', S: '\\vec{S}' },
+  },
+  'molecular-rotation': {
+    expr: 'B * h * J * (J + 1)',
+    out: 'EJ',
+    vars: { EJ: 'E_J', B: 'B', h: 'h', J: 'J' },
+  },
+  'hooke-law-G': {
+    expr: 'E / (2 * (1 + nu))',
+    out: 'G',
+    vars: { G: 'G', E: 'E', nu: '\\nu' },
+  },
+  'euler-lagrange': {
+    expr: 'T - V',
+    out: 'L',
+    vars: { L: 'L', T: 'T', V: 'V' },
   },
 };

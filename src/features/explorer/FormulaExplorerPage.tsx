@@ -8,9 +8,14 @@ import { VariablePanel } from './VariablePanel';
 import { PlotPanel } from './PlotPanel';
 import { TablePanel } from './TablePanel';
 import { CodeEditor } from './CodeEditor';
+import { OdePlotPanel } from './OdePlotPanel';
+import { SchrodingerPanel } from './SchrodingerPanel';
+import { odeMap } from '../../data/odeMap';
 import type { Formula, Variable } from '../../types';
 
-type Tab = 'plot' | 'table';
+const SCHRODINGER_IDS = new Set(['schroedinger-td', 'schroedinger-ti', 'particle-in-box', 'harmonic-oscillator']);
+
+type Tab = 'plot' | 'table' | 'ode' | 'schrodinger';
 
 /* ── Custom formula builder ────────────────────────────────── */
 function emptyCustomFormula(): Formula {
@@ -236,6 +241,16 @@ export function FormulaExplorerPage() {
   const result = useMemo(() => compute(), [compute]);
   const [tab, setTab] = useState<Tab>('plot');
 
+  // Check if this formula has an ODE configuration
+  const odeEntry = formula ? odeMap[formula.id] : undefined;
+  const hasSchrodinger = formula ? SCHRODINGER_IDS.has(formula.id) : false;
+  // Build ODE param scope from current variable values
+  const odeParams = useMemo(() => {
+    const p: Record<string, number> = {};
+    for (const v of vars) p[v.key] = v.value;
+    return p;
+  }, [vars]);
+
   const handlePickFormula = useCallback(
     (f: Formula) => navigate(`/explorer/${f.id}`),
     [navigate]
@@ -392,12 +407,38 @@ export function FormulaExplorerPage() {
             >
               📋 Tabelle
             </button>
+            {odeEntry && (
+              <button
+                onClick={() => setTab('ode')}
+                className={`px-3 py-1.5 text-xs rounded-md transition-colors ${
+                  tab === 'ode'
+                    ? 'bg-nuc-blue text-white'
+                    : 'text-text-muted hover:text-text-primary'
+                }`}
+              >
+                ⏱ ODE-Lösung
+              </button>
+            )}
+            {hasSchrodinger && (
+              <button
+                onClick={() => setTab('schrodinger')}
+                className={`px-3 py-1.5 text-xs rounded-md transition-colors ${
+                  tab === 'schrodinger'
+                    ? 'bg-nuc-blue text-white'
+                    : 'text-text-muted hover:text-text-primary'
+                }`}
+              >
+                🔬 Schrödinger
+              </button>
+            )}
           </div>
 
           {tab === 'plot' && (
             <PlotPanel vars={vars} sweepVar={sweepVar} sweepGrid={sweepGrid} resultValue={result.value} outputName={outputName} />
           )}
           {tab === 'table' && <TablePanel vars={vars} sweepVar={sweepVar} outputName={outputName} />}
+          {tab === 'ode' && odeEntry && <OdePlotPanel entry={odeEntry} params={odeParams} />}
+          {tab === 'schrodinger' && hasSchrodinger && <SchrodingerPanel />}
         </div>
       </div>
 
