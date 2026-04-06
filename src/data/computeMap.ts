@@ -65,6 +65,26 @@ export const computeMap: Record<string, ComputeEntry> = {
     out: 'Gamma_itof',
     vars: { Gamma_itof: '\\Gamma_{i\\to f}', hbar: '\\hbar', M_fi: 'M_{fi}', rho_E_f: '\\rho(E_f)' },
   },
+  'de-broglie': {
+    expr: 'h / abs(p)',
+    out: 'lambda',
+    vars: { lambda: '\\lambda', h: 'h', p: 'p' },
+  },
+  'plane-wave': {
+    expr: 'hbar * k^2 / (2 * m)',
+    out: 'omega',
+    vars: { omega: '\\omega', hbar: '\\hbar', k: 'k', m: 'm' },
+  },
+  'group-phase-velocity': {
+    expr: 'hbar * k / m',
+    out: 'vg',
+    vars: { vg: 'v_g', hbar: '\\hbar', k: 'k', m: 'm' },
+  },
+  'fine-structure-constant': {
+    expr: 'e^2 / (hbar * c)',
+    out: 'alpha',
+    vars: { alpha: '\\alpha', e: 'e', hbar: '\\hbar', c: 'c' },
+  },
 
   /* ═══ Ch 3: Atomic & Molecular ═════════════════════════ */
   'rydberg-formula': {
@@ -444,6 +464,130 @@ export const computeMap: Record<string, ComputeEntry> = {
   },
 
   /* ═══ Additional: previously missing ═══════════════════ */
+  /* — Ch1 new entries — */
+  'lorentz-factor': {
+    expr: '1 / sqrt(1 - (v / c)^2)',
+    out: 'gamma',
+    vars: { gamma: '\\gamma', v: 'v', c: 'c' },
+  },
+  'relativistic-kinetic-energy': {
+    expr: '(1 / sqrt(1 - (v / c)^2) - 1) * m0 * c^2',
+    out: 'T',
+    vars: { T: 'T', v: 'v', c: 'c', m0: 'm_0' },
+  },
+  'snell-law': {
+    expr: 'asin(n1 * sin(theta1) / n2)',
+    out: 'theta2',
+    vars: { theta2: '\\theta_2', n1: 'n_1', theta1: '\\theta_1', n2: 'n_2' },
+  },
+  'cherenkov-angle': {
+    expr: 'acos(1 / (n * beta))',
+    out: 'thetaC',
+    vars: { thetaC: '\\theta_C', n: 'n', beta: '\\beta' },
+  },
+  'angular-momentum': {
+    expr: 'I * omega',
+    out: 'L',
+    vars: { L: 'L', I: 'I', omega: '\\omega' },
+  },
+
+  /* — Ch4 new entries — */
+  'nuclear-radius': {
+    expr: 'r0 * A^(1/3)',
+    out: 'R',
+    vars: { R: 'R', r0: 'r_0', A: 'A' },
+  },
+  'rutherford-scattering': {
+    expr: '(Z1 * Z2 * e^2 / (4 * E))^2 / sin(theta / 2)^4',
+    out: 'dsigma',
+    vars: { dsigma: 'd\\sigma/d\\Omega', Z1: 'Z_1', Z2: 'Z_2', e: 'e', E: 'E_{\\text{cm}}', theta: '\\theta' },
+  },
+  'threshold-energy': {
+    expr: '-Q * (1 + mx / mY)',
+    out: 'Eth',
+    vars: { Eth: 'E_{\\text{th}}', Q: 'Q', mx: 'm_x', mY: 'm_Y' },
+  },
+  'diffusion-length': {
+    expr: 'sqrt(D / Sigma_a)',
+    out: 'Ld',
+    vars: { Ld: 'L', D: 'D', Sigma_a: '\\Sigma_a' },
+  },
+
+  /* — Ch5 new entries — */
+  'half-value-layer': {
+    expr: 'log(2) / mu',
+    out: 'HVL',
+    vars: { HVL: 'd_{1/2}', mu: '\\mu' },
+  },
+  'effective-dose': {
+    expr: 'wT * HT',
+    out: 'E',
+    vars: { E: 'E', wT: 'w_T', HT: 'H_T' },
+  },
+  'inverse-square-law': {
+    expr: 'A / (4 * pi * r^2)',
+    out: 'Phi',
+    vars: { Phi: '\\Phi', A: 'A', r: 'r' },
+  },
+  'activation-saturation': {
+    expr: 'sigma * Phi * N * (1 - exp(-lambda * t))',
+    out: 'Aact',
+    vars: { Aact: 'A(t)', sigma: '\\sigma', Phi: '\\Phi', N: 'N', lambda: '\\lambda', t: 't' },
+  },
+
+  /* — Ch7 new entries — */
+  'magnetic-mirror': {
+    expr: 'asin(sqrt(Bmin / Bmax))',
+    out: 'thetaLoss',
+    vars: { thetaLoss: '\\theta_{\\text{loss}}', Bmin: 'B_{\\text{min}}', Bmax: 'B_{\\text{max}}' },
+  },
+  'magnetic-reynolds': {
+    expr: 'mu0 * sigma * v * L',
+    out: 'Rm',
+    vars: { Rm: 'R_m', mu0: '\\mu_0', sigma: '\\sigma', v: 'v', L: 'L' },
+  },
+
+  /* — Ch8 new entries — */
+  'ideal-gas-law': {
+    expr: 'n * R * T / V',
+    out: 'p',
+    vars: { p: 'p', n: 'n', R: 'R', T: 'T', V: 'V' },
+  },
+  'wien-displacement': {
+    expr: 'b / T',
+    out: 'lambda_max',
+    vars: { lambda_max: '\\lambda_{\\text{max}}', b: 'b', T: 'T' },
+  },
+  'mach-number': {
+    expr: 'v / cs',
+    out: 'Ma',
+    vars: { Ma: 'Ma', v: 'v', cs: 'c_s' },
+  },
+  'rayleigh-number': {
+    expr: 'Gr * Pr',
+    out: 'Ra',
+    vars: { Ra: 'Ra', Gr: 'Gr', Pr: 'Pr' },
+  },
+
+  /* — Ch9 new entries — */
+  'transformer-ratio': {
+    expr: 'U1 * N2 / N1',
+    out: 'U2',
+    vars: { U2: 'U_2', U1: 'U_1', N1: 'N_1', N2: 'N_2' },
+  },
+
+  /* — Ch10 new entries — */
+  'thermal-expansion': {
+    expr: 'alphaT * dT',
+    out: 'dL_L',
+    vars: { dL_L: '\\Delta L/L', alphaT: '\\alpha_T', dT: '\\Delta T' },
+  },
+  'griffith-fracture': {
+    expr: 'sqrt(2 * E * gamma_s / (pi * a))',
+    out: 'sigma_c',
+    vars: { sigma_c: '\\sigma_c', E: 'E', gamma_s: '\\gamma_s', a: 'a' },
+  },
+
   'klein-nishina': {
     expr: 'Eprime = Eg / (1 + Eg / 511 * (1 - cos(theta)))\nre^2 / 2 * (Eprime / Eg)^2 * (Eg / Eprime + Eprime / Eg - sin(theta)^2)',
     out: 'dsigma',
