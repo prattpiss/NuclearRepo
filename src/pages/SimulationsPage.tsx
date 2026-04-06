@@ -13,10 +13,10 @@ interface SimInfo {
 
 const simulations: SimInfo[] = [
   { id: 'radioactive-decay', title: 'Radioaktiver Zerfall', chapter: 'Kernphysik', chapterNum: 4, description: 'Exponentielles Zerfallsgesetz, Halbwertszeit, Bateman-Gleichungen', difficulty: 2, ready: true },
-  { id: 'particle-in-box', title: 'Teilchen im Kasten', chapter: 'Quantenmechanik', chapterNum: 2, description: 'Wellenfunktionen und Energieniveaus im unendlichen Potentialtopf', difficulty: 2, ready: false },
-  { id: 'tunneling', title: 'Tunneleffekt', chapter: 'Quantenmechanik', chapterNum: 2, description: 'Quantenmechanisches Tunneln durch eine Potentialbarriere', difficulty: 3, ready: false },
-  { id: 'bragg-peak', title: 'Bethe-Bloch / Bragg-Peak', chapter: 'Strahlung', chapterNum: 5, description: 'Energieverlust geladener Teilchen in Materie', difficulty: 3, ready: false },
-  { id: 'compton-scattering', title: 'Compton-Streuung', chapter: 'Strahlung', chapterNum: 5, description: 'Wellenlängenverschiebung und Klein-Nishina Wirkungsquerschnitt', difficulty: 2, ready: false },
+  { id: 'particle-in-box', title: 'Teilchen im Kasten', chapter: 'Quantenmechanik', chapterNum: 2, description: 'Wellenfunktionen und Energieniveaus im unendlichen Potentialtopf', difficulty: 2, ready: true },
+  { id: 'tunneling-effect', title: 'Tunneleffekt', chapter: 'Quantenmechanik', chapterNum: 2, description: 'Quantenmechanisches Tunneln durch eine Potentialbarriere', difficulty: 3, ready: true },
+  { id: 'bragg-peak', title: 'Bethe-Bloch / Bragg-Peak', chapter: 'Strahlung', chapterNum: 5, description: 'Energieverlust geladener Teilchen in Materie', difficulty: 3, ready: true },
+  { id: 'compton-scattering', title: 'Compton-Streuung', chapter: 'Strahlung', chapterNum: 5, description: 'Wellenlängenverschiebung und Klein-Nishina Wirkungsquerschnitt', difficulty: 2, ready: true },
   { id: 'neutron-diffusion', title: 'Neutronendiffusion', chapter: 'Kernphysik', chapterNum: 4, description: '1D/2D Neutronenflusslösung mit Quellen und Absorption', difficulty: 4, ready: false },
   { id: 'reactor-kinetics', title: 'Reaktorkinetik', chapter: 'Kernphysik', chapterNum: 4, description: 'Punkt-Kinetik mit verzögerten Neutronen und Reaktivitätssprung', difficulty: 4, ready: false },
   { id: 'xenon-poisoning', title: 'Xenon-Vergiftung', chapter: 'Kernphysik', chapterNum: 4, description: 'Xe-135 Aufbau und Iod-Grube nach Reaktorabschaltung', difficulty: 3, ready: false },
